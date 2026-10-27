@@ -2,6 +2,8 @@ import React from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/contexts/AuthContext";
 import { LayoutDashboard, LineChart, Wallet, Trophy, Droplet, Users, LogOut, ShieldAlert, Lightbulb, Star, Settings } from "lucide-react";
+import { useChainWallet } from "@/contexts/ChainWalletContext";
+import { formatChainGies } from "@/lib/solana";
 import { formatGies, cn } from "@/lib/utils";
 import { Badge } from "@/components/ui";
 
@@ -20,6 +22,8 @@ const navItems = [
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
   const [location] = useLocation();
+  const chain = useChainWallet();
+  const solanaMode = chain.runtime?.backend === "solana";
 
   if (!user) return <div className="min-h-screen bg-background" />;
 
@@ -88,7 +92,11 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-4">
             <Badge variant="outline" className="px-4 py-1.5 text-sm gap-2">
               <span className="text-muted-foreground">Balance:</span>
-              <span className="text-primary">{formatGies(user.giesBalance)}</span>
+              <span className="text-primary">
+                {solanaMode
+                  ? chain.identity ? formatChainGies(chain.identity.personalGies) : "No wallet"
+                  : formatGies(user.giesBalance)}
+              </span>
             </Badge>
           </div>
         </header>

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Card, CardContent, CardHeader, CardTitle, Button, Input } from "@/components/ui";
+import { WalletCard } from "@/components/WalletCard";
 
 export default function Settings() {
   const { user, logout } = useAuth();
@@ -58,7 +59,13 @@ export default function Settings() {
     }
   };
 
-  if (user?.role === "observer") return <p>Observer access has no password to change.</p>;
+  if (user?.role === "observer") return (
+    <div className="space-y-8 max-w-xl">
+      <h1 className="text-3xl font-display font-bold">Settings</h1>
+      <WalletCard />
+      <p>Observer access has no password to change.</p>
+    </div>
+  );
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 max-w-xl">
@@ -79,6 +86,8 @@ export default function Settings() {
           </dl>
         </CardContent>
       </Card>
+
+      <WalletCard />
 
       <Card>
         <CardHeader><CardTitle>Change Password</CardTitle></CardHeader>
